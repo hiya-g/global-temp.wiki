@@ -93,6 +93,7 @@ The auto_arima function recommends the terms p=0, d=0, q=3, P=2, D=0, Q=2 and m=
 ### In-sample Prediction
 Let's do a 90/10 split of our data into training and testing sets. The training set will be used to build the model and the testing set will be used to test the model. After the split, the training set contains 1792 samples and the testing set has 199 samples. We then use the training set to build a SARIMA(0, 0, 3)x(2, 0, 2, 12). More detailed results below:
 ![](https://github.com/hiya-g/global-temp/blob/master/images/pred_results.PNG)
+
 After we fit the model, we make an in-sample prediction of monthly temperatures from 1999-06-01 to 2015-12-01. After the prediction, the predicted values are scaled back to the original level. Then the actual and predicted values are compared by superimposing the predicted temperatures on top of the actual temperatures for this time period. In the plot, the predictions seem to be tracking the actuals quite closely. The root mean square, which is the root of the difference between the actual and predicted values, is 0.3551. This is also in the acceptable range.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/prediction.png)
 
