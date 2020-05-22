@@ -83,10 +83,9 @@ As a rule of thumb, the lag at which the PACF crosses the upper confidence inter
 
 To verify this finding, we will use the auto_arima function from the pmdarima library 6 to find the orders. This function tests models crested using several combinations of p,d and q values till it finds the model with the lowest AIC. The Akaike Information Critera or AIC is a widely used estimator to measure the ampount of error in a statistical model.
 
-`ARIMA(maxiter=50, method='lbfgs', order=(0, 0, 3), out_of_sample_size=0,
-      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 2, 12),
-      start_params=None, suppress_warnings=False, trend=None,
-      with_intercept=True)`
+`ARIMA(maxiter=50, method='lbfgs', order=(0, 0, 3), out_of_sample_size=0,  
+      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 2, 12),  
+      start_params=None, suppress_warnings=False, trend=None, with_intercept=True)`
 
 The auto_arima function recommends the terms p=0, d=0, q=3, P=2, D=0, Q=2 and m=12. So, we will use these terms to build our model.
 
@@ -100,13 +99,13 @@ After we fit the model, we make an in-sample prediction of monthly temperatures 
 ### Out of Sample Forecasting
 The next step is to forecast future temperatures. But, before that we need to run the auto_arima function on the entire dataset, to get the orders for the SARIMA model that will be used to build the forecasting model.
 
-`ARIMA(maxiter=50, method='lbfgs', order=(0, 1, 1), out_of_sample_size=0,
-      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 1, 12),
-      start_params=None, suppress_warnings=False, trend=None,
-      with_intercept=True)`
+`ARIMA(maxiter=50, method='lbfgs', order=(0, 1, 1), out_of_sample_size=0,  
+      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 1, 12),  
+      start_params=None, suppress_warnings=False, trend=None, with_intercept=True)`
 
 The lowest AIC is observed for SARIMA(0,1,1)x(2, 0, 1, 12). A forecasting model is fit using these orders. Here is the summary of the SARIMA results.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/forecast_results.PNG)
+
 The model is then used to make a forecast for the next 8 years (96 months). The first 10 forecasted values look like this:
 
 | Date	|      Forecast  |  
