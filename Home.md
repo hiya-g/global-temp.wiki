@@ -48,6 +48,7 @@ One way to make a non-stationary time series stationary is to compute the differ
 1850-05-01	10.004	    2.787
 1850-06-01	13.150	    3.146
 
+### Model Fitting
 In the next few steps, we will train and fit a model, then do an in-sample prediction to test how the model performs. If the model performance is satisfoctary, we will do an out of sample forecast.
 
 We will use a seasonal ARIMA (SARIMA) model for our time series forecasting.
@@ -79,15 +80,55 @@ To verify this finding, we will use the auto_arima function from the pmdarima li
 
 The auto_arima function recommends the terms p=0, d=0, q=3, P=2, D=0, Q=2 and m=12. So, we will use these terms to build our model.
 
+### In-sample Prediction
 Let's do a 90/10 split of our data into training and testing sets. The training set will be used to build the model and the testing set will be used to test the model. After the split, the training set contains 1792 samples and the testing set has 199 samples. We then use the training set to build a SARIMA(0, 0, 3)x(2, 0, 2, 12). More detailed results below:
 ![](https://github.com/hiya-g/global-temp/blob/master/images/pred_results.PNG)
 After we fit the model, we make an in-sample prediction of monthly temperatures from 1999-06-01 to 2015-12-01. After the prediction, the predicted values are scaled back to the original level. Then the actual and predicted values are compared by superimposing the predicted temperatures on top of the actual temperatures for this time period. In the plot, the predictions seem to be tracking the actuals quite closely. The root mean square, which is the root of the difference between the actual and predicted values, is 0.3551. This is also in the acceptable range.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/prediction.png)
 
-### Out of sample forecasting
+### Out of Sample Forecasting
 The next step is to forecast future temperatures. But, before that we need to run the auto_arima function on the entire dataset, to get the orders for the SARIMA model that will be used to build the forecasting model.
+
 `ARIMA(maxiter=50, method='lbfgs', order=(0, 1, 1), out_of_sample_size=0,
       scoring='mse', scoring_args=None, seasonal_order=(2, 0, 1, 12),
       start_params=None, suppress_warnings=False, trend=None,
       with_intercept=True)`
+The lowest AIC is observed for SARIMA(0,1,1)x(2, 0, 1, 12). A forecasting model is fit using these orders. Here is the summary of the SARIMA results.
+![](https://github.com/hiya-g/global-temp/blob/master/images/forecast_results.PNG)
+The model is then used to make a forecast for the next 8 years (96 months). The first 10 forecasted values look like this:
+>             Forecast
+2016-01-01	4.017124
+2016-02-01	4.505930
+2016-03-01	6.753045
+2016-04-01	9.811917
+2016-05-01	12.621558
+2016-06-01	14.738618
+2016-07-01	15.510246
+2016-08-01	15.109532
+2016-09-01	13.353235
+2016-10-01	10.705194
+2016-11-01	7.468167
+2016-12-01	5.019378
+
+Let's plot the Actual temperatures along with the predicted and forecasted values to see what they it looks like side by side.
+![](https://github.com/hiya-g/global-temp/blob/master/images/actual-prediction-forecast.png)
+
+### Results
+The forecasted values in the plot indicate that the temperatures will not only continue to rise, but the rate of temperature increase will be significantly accelerated. This finding is broadly consistent not only with that of NASA and Climatic Research Unit, but most climate researchers have predicted a faster rate of warming in the coming years.
+
+### Conclusion
+As global temperatures continue to rise, we will soon see parts of the world slowly becoming inhabitable. This will also cause ice sheets to melt and sea levels to rise. If this continues, the consequences will be deadly - many animal species will become extinct and massive amounts of habitats will be lost due to natural calamities. Let's hope we rally together to move towards a more sustainable lifestyle so that this dangerous trend is delayed and then reversed.
+
+### References
+* https://www.kaggle.com/berkeleyearth/climate-change-earth-surface-temperature-data
+* https://climate.nasa.gov/vital-signs/carbon-dioxide/
+* https://scrippsco2.ucsd.edu
+* https://otexts.com/fpp2/
+* http://people.duke.edu/~rnau/411home.htm
+* http://alkaline-ml.com/pmdarima/index.html
+* https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3
+* https://plotly.com/python/reference/
+* https://pypi.org/project/pmdarima/
+* https://pandas.pydata.org/pandas-docs/stable/reference/index.html
+* https://www.statsmodels.org/stable/index.html
 
