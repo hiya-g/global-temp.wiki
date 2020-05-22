@@ -30,12 +30,60 @@ When we decompose our data, we can see a general upward trend with some minor di
 
 Next, we will check the stationarity of our time series. A time series is "stationary" if all of its statistical properties—mean, variance, autocorrelations, etc. are constant in time and do not depend on the time at which the series is observed 5. So, any series with trend and seasonality components is not stationary. Since, we just saw that our data has both these components, it is unlikely that our time series is stationary. Let's verify this by running the augmented Dicky-Fueller test. p-value of under 0.5 in this test means that the series is stationary.
 
-`ADF Test Statistic        -1.455300
-p-value                    0.555500
-# Lags Used               26.000000
-# Observations Used     1965.000000
-Critical Value (1%)       -3.433682
-Critical Value (5%)       -2.863012
-Critical Value (10%)      -2.567554`
+> ADF Test Statistic        -1.455300
+
+> p-value                    0.555500
+
+> #Lags Used               26.000000
+
+> #Observations Used     1965.000000
+
+> Critical Value (1%)       -3.433682
+
+> Critical Value (5%)       -2.863012
+
+> Critical Value (10%)      -2.567554
+
+One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as differencing. Here is the result of first order differencing on our data.
+>             Actual	    Differenced
+		
+1850-02-01	3.071	    2.322
+1850-03-01	4.954	    1.883
+1850-04-01	7.217	    2.263
+1850-05-01	10.004	    2.787
+1850-06-01	13.150	    3.146
+
+In the next few steps, we will train and fit a model, then do an in-sample prediction to test how the model performs. If the model performance is satisfoctary, we will do an out of sample forecast.
+
+We will use a seasonal ARIMA (SARIMA) model for our time series forecasting.
+
+A non-seasonal ARIMA model can be summarized by three numbers. This is called an ARIMA(p,d,q) model, where
+
+p = the number of autoregressive terms
+d = the number of nonseasonal differences
+q = the number of moving-average terms
+A seasonal ARIMA model is formed by including additional seasonal terms in the above ARIMA model.
+
+P = the number of seasonal autoregressive terms
+D = the number of seasonal differences
+Q = the number of seasonal moving-average terms
+m = number of observations per year
+
+To fit the SARIMA model, the AR and MA terms need to be determined to correct any autocorrelation that remains in the differenced series. One way to tentatively identify them, is to use autocorrelation function (ACF) and partial autocorrelation function (PACF) plots of the differenced series. Autocorrelation measures the linear relationship between lagged values of a time series. An ACF plot is a bar chart of the coefficients of correlation between a time series and lags of itself. A partial autocorrelation is the amount of correlation between a variable and a lag of itself that is not explained by correlations at all lower-order-lags.
+
+Here are the ACF and PACF plots of the original and differenced series:
+![](https://github.com/hiya-g/global-temp/blob/master/images/correlogram.png)
+As a rule of thumb, the lag at which the PACF crosses the upper confidence interval is the indicated number of AR terms and the lag at which the ACF crosses the upper confidence interval is the indicated number of MA terms. From the figure, it seems like, p=1, d=0 and q=3.
+
+To verify this finding, we will use the auto_arima function from the pmdarima library 6 to find the orders. This function tests models crested using several combinations of p,d and q values till it finds the model with the lowest AIC. The Akaike Information Critera or AIC is a widely used estimator to measure the ampount of error in a statistical model.
+
+`ARIMA(maxiter=50, method='lbfgs', order=(0, 0, 3), out_of_sample_size=0,
+      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 2, 12),
+      start_params=None, suppress_warnings=False, trend=None,
+      with_intercept=True)`
+
+The auto_arima function recommends the terms p=0, d=0, q=3, P=2, D=0, Q=2 and m=12. So, we will use these terms to build our model.
+
+Let's do a 90/10 split of our data into training and testing sets. The training set will be used to build the model and the testing set will be used to test the model. After the split, the training set contains 1792 samples and the testing set has 199 samples. We then use the training set to build a SARIMA(0, 0, 3)x(2, 0, 2, 12). More detailed results below:
 
 
