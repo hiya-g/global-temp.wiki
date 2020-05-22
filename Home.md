@@ -8,4 +8,4 @@ The source of the historic CO2 data is Nasa's Global Climate Change website [[2]
 
 ## Exploration and Analysis
 Looking at the maximum and minimum temperatures over the last few years, we see the same trend. Both the average maximum and minimum land temperatures have been slowly but surely rising and have increased by more than a degree in the last 50 years.
-
+![](https://github.com/hiya-g/global-temp/blob/master/images/max-min-temp.png)
