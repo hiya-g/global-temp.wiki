@@ -17,11 +17,11 @@ Here is a visual of the temperature change every decade by country between 1880 
 ## Temperature Forecast
 In most cases, a time series has 3 components embedded in the data - trend, seasonality and noise.
 
-Trend reflects the long-term progression of the series (secular variation). A trend exists when there is a persistent increasing or decreasing direction in the data. The trend component can be linear or non-linear.
+**Trend **reflects the long-term progression of the series (secular variation). A trend exists when there is a persistent increasing or decreasing direction in the data. The trend component can be linear or non-linear.
 
-Seasonality or a seasonal pattern exists when a time series is influenced by seasonal factors. Seasonality occurs over a fixed and known period (e.g., the quarter of the year, the month, or day of the week).
+**Seasonality **or a seasonal pattern exists when a time series is influenced by seasonal factors. Seasonality occurs over a fixed and known period (e.g., the quarter of the year, the month, or day of the week).
 
-Noise or irregular component describes random, irregular influences. It represents the residuals or remainder of the time series after the other components have been removed.
+**Noise **or irregular component describes random, irregular influences. It represents the residuals or remainder of the time series after the other components have been removed.
 
 Considering an additive decomposition, our time series can be broken down as: yt = St + Tt + Rt, where yt is the data, St is the seasonal component, Tt is the trend-cycle component, and Rt is the remainder component, all at period t.
 
@@ -38,7 +38,7 @@ Critical Value (1%)       -3.433682
 Critical Value (5%)       -2.863012  
 Critical Value (10%)      -2.567554  
 
-One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as differencing. Here is the result of first order differencing on our data.
+One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as **differencing**. Here is the result of first order differencing on our data.
 
 | Date	|      Actual  |      Differenced  |  
 |----------|:-------------:|:-------------:|
@@ -65,15 +65,15 @@ We will use a seasonal ARIMA (SARIMA) model for our time series forecasting.
 
 A non-seasonal ARIMA model can be summarized by three numbers. This is called an ARIMA(p,d,q) model, where
 
-p = the number of autoregressive terms
-d = the number of nonseasonal differences
-q = the number of moving-average terms
+p = the number of autoregressive terms  
+d = the number of nonseasonal differences  
+q = the number of moving-average terms  
 A seasonal ARIMA model is formed by including additional seasonal terms in the above ARIMA model.
 
-P = the number of seasonal autoregressive terms
-D = the number of seasonal differences
-Q = the number of seasonal moving-average terms
-m = number of observations per year
+P = the number of seasonal autoregressive terms  
+D = the number of seasonal differences  
+Q = the number of seasonal moving-average terms  
+m = number of observations per year  
 
 To fit the SARIMA model, the AR and MA terms need to be determined to correct any autocorrelation that remains in the differenced series. One way to tentatively identify them, is to use autocorrelation function (ACF) and partial autocorrelation function (PACF) plots of the differenced series. Autocorrelation measures the linear relationship between lagged values of a time series. An ACF plot is a bar chart of the coefficients of correlation between a time series and lags of itself. A partial autocorrelation is the amount of correlation between a variable and a lag of itself that is not explained by correlations at all lower-order-lags.
 
