@@ -30,6 +30,26 @@ When we decompose our data, we can see a general upward trend with some minor di
 
 Next, we will check the stationarity of our time series. A time series is "stationary" if all of its statistical properties—mean, variance, autocorrelations, etc. are constant in time and do not depend on the time at which the series is observed 5. So, any series with trend and seasonality components is not stationary. Since, we just saw that our data has both these components, it is unlikely that our time series is stationary. Let's verify this by running the augmented Dicky-Fueller test. p-value of under 0.5 in this test means that the series is stationary.
 
+> ADF Test Statistic        -1.455300  
+p-value                    0.555500  
+# Lags Used               26.000000  
+# Observations Used     1965.000000  
+Critical Value (1%)       -3.433682  
+Critical Value (5%)       -2.863012  
+Critical Value (10%)      -2.567554  
+
+One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as differencing. Here is the result of first order differencing on our data.
+
+| Date	|      Actual  |      Differenced  |  
+|----------|:-------------:|:-------------:|
+| 1850-02-01 | 3.071 | 2.322 |  
+| 1850-03-01 | 4.954 | 1.883 |  
+| 1850-04-01 | 7.217 | 2.263 |  
+| 1850-05-01 | 10.004 | 2.787 |  
+| 1850-06-01 | 13.150 | 3.146 | 
+ 
+Let's run the test again on the differenced data. We see that the p-value is insignificant and we can reject the null hypothesis that a unit root (a characteristic that makes the time series non-stationary) is present in this time series sample. This means the differenced time series is stationary.
+
 > ADF Test Statistic       -12.581600  
 p-value                    0.000000  
 #Lags Used               26.000000  
@@ -37,15 +57,6 @@ p-value                    0.000000
 Critical Value (1%)       -3.433684  
 Critical Value (5%)       -2.863013  
 Critical Value (10%)      -2.567554  
-
-One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as differencing. Here is the result of first order differencing on our data.
->             Actual	    Differenced
-		
-1850-02-01	3.071	    2.322
-1850-03-01	4.954	    1.883
-1850-04-01	7.217	    2.263
-1850-05-01	10.004	    2.787
-1850-06-01	13.150	    3.146
 
 ### Model Fitting
 In the next few steps, we will train and fit a model, then do an in-sample prediction to test how the model performs. If the model performance is satisfoctary, we will do an out of sample forecast.
