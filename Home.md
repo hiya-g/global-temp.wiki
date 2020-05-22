@@ -93,22 +93,26 @@ The next step is to forecast future temperatures. But, before that we need to ru
       scoring='mse', scoring_args=None, seasonal_order=(2, 0, 1, 12),
       start_params=None, suppress_warnings=False, trend=None,
       with_intercept=True)`
+
 The lowest AIC is observed for SARIMA(0,1,1)x(2, 0, 1, 12). A forecasting model is fit using these orders. Here is the summary of the SARIMA results.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/forecast_results.PNG)
 The model is then used to make a forecast for the next 8 years (96 months). The first 10 forecasted values look like this:
->             Forecast
-2016-01-01	4.017124
-2016-02-01	4.505930
-2016-03-01	6.753045
-2016-04-01	9.811917
-2016-05-01	12.621558
-2016-06-01	14.738618
-2016-07-01	15.510246
-2016-08-01	15.109532
-2016-09-01	13.353235
-2016-10-01	10.705194
-2016-11-01	7.468167
-2016-12-01	5.019378
+
+| Date	|      Forecast  |  
+|----------|:-------------:|
+| 2016-01-01 | 4.017124 |
+| 2016-02-01 | 4.505930 |
+| 2016-03-01 | 6.753045 |
+| 2016-04-01 | 9.811917 |
+| 2016-05-01 | 12.621558 |
+| 2016-06-01 | 14.738618 |
+| 2016-07-01 | 15.510246 |
+| 2016-08-01 | 15.109532 |
+| 2016-09-01 | 13.353235 |
+| 2016-10-01 | 10.705194 |
+| 2016-11-01 | 7.468167 |
+| 2016-12-01 | 5.019378 |
+
 
 Let's plot the Actual temperatures along with the predicted and forecasted values to see what they it looks like side by side.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/actual-prediction-forecast.png)
