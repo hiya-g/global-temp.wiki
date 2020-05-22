@@ -9,3 +9,16 @@ The source of the historic CO2 data is Nasa's Global Climate Change website [[2]
 ## Exploration and Analysis
 Looking at the maximum and minimum temperatures over the last few years, we see the same trend. Both the average maximum and minimum land temperatures have been slowly but surely rising and have increased by more than a degree in the last 50 years.
 ![](https://github.com/hiya-g/global-temp/blob/master/images/max-min-temp.png)
+This rise is evident not only in the land temperatures, but also in the ocean temperatures. Also, this rise clearly matches the increasing trend of CO2 in the atmosphere. CO2 is a greenhouse gas that traps heat and directly contributes to global warming. It's increase can be attributed to deforestation and fossil fuel usage.
+![](https://github.com/hiya-g/global-temp/blob/master/images/average-temp.png)
+Here is a visual of the temperature change every decade by country between 1880 and 2010. The rise in global temperatures seems to have really accelerated after 1970 due to increased industrialization and urbanization.
+<img src='./images/movie.gif' >
+
+## Temperature Forecast
+In most cases, a time series has 3 components embedded in the data - trend, seasonality and noise.
+Trend reflects the long-term progression of the series (secular variation). A trend exists when there is a persistent increasing or decreasing direction in the data. The trend component can be linear or non-linear.
+Seasonality or a seasonal pattern exists when a time series is influenced by seasonal factors. Seasonality occurs over a fixed and known period (e.g., the quarter of the year, the month, or day of the week).
+Noise or irregular component describes random, irregular influences. It represents the residuals or remainder of the time series after the other components have been removed.
+Considering an additive decomposition, our time series can be broken down as: yt = St + Tt + Rt, where yt is the data, St is the seasonal component, Tt is the trend-cycle component, and Rt is the remainder component, all at period t
+When we decompose our data, we can see a general upward trend with some minor dips. There is very clear seasonality in the data, with 12 data points per seasonal cycle, since the data set has monthly data points.
+<img src='./images/decomposition.png' >
