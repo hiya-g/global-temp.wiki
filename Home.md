@@ -32,8 +32,8 @@ Next, we will check the stationarity of our time series. A time series is "stati
 
 > ADF Test Statistic        -1.455300  
 p-value                    0.555500  
-# Lags Used               26.000000  
-# Observations Used     1965.000000  
+#Lags Used               26.000000  
+#Observations Used     1965.000000  
 Critical Value (1%)       -3.433682  
 Critical Value (5%)       -2.863012  
 Critical Value (10%)      -2.567554  
