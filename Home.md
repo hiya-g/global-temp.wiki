@@ -29,6 +29,7 @@ When we decompose our data, we can see a general upward trend with some minor di
 ![](https://github.com/hiya-g/global-temp/blob/master/images/decomposition.png)
 
 Next, we will check the stationarity of our time series. A time series is "stationary" if all of its statistical properties—mean, variance, autocorrelations, etc. are constant in time and do not depend on the time at which the series is observed 5. So, any series with trend and seasonality components is not stationary. Since, we just saw that our data has both these components, it is unlikely that our time series is stationary. Let's verify this by running the augmented Dicky-Fueller test. p-value of under 0.5 in this test means that the series is stationary.
+
 `ADF Test Statistic        -1.455300
 p-value                    0.555500
 # Lags Used               26.000000
@@ -36,3 +37,5 @@ p-value                    0.555500
 Critical Value (1%)       -3.433682
 Critical Value (5%)       -2.863012
 Critical Value (10%)      -2.567554`
+
+
