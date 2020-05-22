@@ -30,19 +30,14 @@ When we decompose our data, we can see a general upward trend with some minor di
 
 Next, we will check the stationarity of our time series. A time series is "stationary" if all of its statistical properties—mean, variance, autocorrelations, etc. are constant in time and do not depend on the time at which the series is observed 5. So, any series with trend and seasonality components is not stationary. Since, we just saw that our data has both these components, it is unlikely that our time series is stationary. Let's verify this by running the augmented Dicky-Fueller test. p-value of under 0.5 in this test means that the series is stationary.
 
-> ADF Test Statistic        -1.455300
+`ADF Test Statistic        -1.455300
+p-value                    0.555500
 
-> p-value                    0.555500
-
-> #Lags Used               26.000000
-
-> #Observations Used     1965.000000
-
-> Critical Value (1%)       -3.433682
-
-> Critical Value (5%)       -2.863012
-
-> Critical Value (10%)      -2.567554
+` #Lags Used               26.000000`
+`> #Observations Used     1965.000000`
+`> Critical Value (1%)       -3.433682`
+`> Critical Value (5%)       -2.863012`
+`> Critical Value (10%)      -2.567554`
 
 One way to make a non-stationary time series stationary is to compute the differences between consecutive observations. This is known as differencing. Here is the result of first order differencing on our data.
 >             Actual	    Differenced
@@ -85,5 +80,14 @@ To verify this finding, we will use the auto_arima function from the pmdarima li
 The auto_arima function recommends the terms p=0, d=0, q=3, P=2, D=0, Q=2 and m=12. So, we will use these terms to build our model.
 
 Let's do a 90/10 split of our data into training and testing sets. The training set will be used to build the model and the testing set will be used to test the model. After the split, the training set contains 1792 samples and the testing set has 199 samples. We then use the training set to build a SARIMA(0, 0, 3)x(2, 0, 2, 12). More detailed results below:
+![](https://github.com/hiya-g/global-temp/blob/master/images/pred_results.PNG)
+After we fit the model, we make an in-sample prediction of monthly temperatures from 1999-06-01 to 2015-12-01. After the prediction, the predicted values are scaled back to the original level. Then the actual and predicted values are compared by superimposing the predicted temperatures on top of the actual temperatures for this time period. In the plot, the predictions seem to be tracking the actuals quite closely. The root mean square, which is the root of the difference between the actual and predicted values, is 0.3551. This is also in the acceptable range.
+![](https://github.com/hiya-g/global-temp/blob/master/images/prediction.png)
 
+### Out of sample forecasting
+The next step is to forecast future temperatures. But, before that we need to run the auto_arima function on the entire dataset, to get the orders for the SARIMA model that will be used to build the forecasting model.
+`ARIMA(maxiter=50, method='lbfgs', order=(0, 1, 1), out_of_sample_size=0,
+      scoring='mse', scoring_args=None, seasonal_order=(2, 0, 1, 12),
+      start_params=None, suppress_warnings=False, trend=None,
+      with_intercept=True)`
 
