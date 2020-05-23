@@ -1,6 +1,13 @@
 # Report: Global Earth Surface Temperature Analysis and Forecast
 
-## Overview
+## Introduction
+Global average temperature is calculated based on temperature measurements taken at locations around the globe. Measurements are converted from absolute temperature readings to temperature anomalies for each location and date. The concept of an average temperature for the entire globe may seem odd. After all, at this very moment, the highest and lowest temperatures on Earth are likely more than 100°F (55°C) apart. Temperatures vary from night to day and between seasonal extremes in the Northern and Southern Hemispheres. This means that some parts of Earth are quite cold while other parts are hot. The average Earth surface temperature is a key indicator of climate change.
+
+
+## Problem
+Global land and ocean temperature plays a key role in regulating the overall climate of the earth and the Earth's climate is changing!
+
+Climate change is a long-term change in the average weather patterns that have come to define Earth’s local, regional and global climates. There are evidences that show changes in our weather, oceans, ecosystems, and more.
 
 ## Data
 The data source of the temperature time series used for the modeling is Kaggle [[1]](https://www.kaggle.com/berkeleyearth/climate-change-earth-surface-temperature-data). The data contains global monthly averages of land and ocean temparatures and temperature uncertainty from 1750 to 2015. There are also country and city wise breakups of the monthly temperature means.
