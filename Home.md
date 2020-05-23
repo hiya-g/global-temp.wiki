@@ -22,11 +22,11 @@ Here is a visual of the temperature change every decade by country between 1880 
 ## Temperature Forecast
 In most cases, a time series has 3 components embedded in the data - trend, seasonality and noise.
 
-**Trend **reflects the long-term progression of the series (secular variation). A trend exists when there is a persistent increasing or decreasing direction in the data. The trend component can be linear or non-linear.
+**Trend ** reflects the long-term progression of the series (secular variation). A trend exists when there is a persistent increasing or decreasing direction in the data. The trend component can be linear or non-linear.
 
-**Seasonality **or a seasonal pattern exists when a time series is influenced by seasonal factors. Seasonality occurs over a fixed and known period (e.g., the quarter of the year, the month, or day of the week).
+**Seasonality ** or a seasonal pattern exists when a time series is influenced by seasonal factors. Seasonality occurs over a fixed and known period (e.g., the quarter of the year, the month, or day of the week).
 
-**Noise **or irregular component describes random, irregular influences. It represents the residuals or remainder of the time series after the other components have been removed.
+**Noise ** or irregular component describes random, irregular influences. It represents the residuals or remainder of the time series after the other components have been removed.
 
 Considering an additive decomposition, our time series can be broken down as: yt = St + Tt + Rt, where yt is the data, St is the seasonal component, Tt is the trend-cycle component, and Rt is the remainder component, all at period t.
 
